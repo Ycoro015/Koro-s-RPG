@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>失われた光の物語</title>
+<style>
+body{
+    margin:0;
+    background: linear-gradient(#0a0a1a,#000000);
+    color:#ddd;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+    text-align:center;
+}
+#game{
+    width:80%;
+    margin:50px auto;
+    padding:30px;
+    background:rgba(255,255,255,0.05);
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.8);
+}
+button{
+    margin:10px;
+    padding:10px 20px;
+    background:#222;
+    color:#ddd;
+    border:1px solid #555;
+    border-radius:10px;
+    cursor:pointer;
+}
+button:hover{
+    background:#444;
+}
+h1{
+    color:#aaa;
+}
+</style>
+</head>
+<body>
+
+<div id="game">
+<h1>失われた光</h1>
+<p id="text">
+この世界から光が消えて、もう何年も経つ。<br>
+夕暮れのまま、太陽は二度と昇らない。<br><br>
+少女 <strong>みーころ</strong> は決意する。<br>
+「魔王を倒して、光を取り戻す。」
+</p>
+<div id="choices">
+<button onclick="meetSeira()">森へ向かう</button>
+</div>
+</div>
+
+<script>
+
+function meetSeira(){
+document.getElementById("text").innerHTML =
+"闇の森で出会ったのは少女セイラ。<br><br>" +
+"セイラ「あなたも…魔王を倒しに？」<br>" +
+"みーころはうなずいた。<br><br>" +
+"こうして二人の旅が始まる。";
+
+document.getElementById("choices").innerHTML =
+"<button onclick='meetSeiya()'>廃墟の街へ</button>";
+}
+
+function meetSeiya(){
+document.getElementById("text").innerHTML =
+"廃墟の街で青年・誠也と出会う。<br>" +
+"誠也「光を取り戻せるなら、俺も行こう。」<br><br>" +
+"仲間が増えていく。";
+
+document.getElementById("choices").innerHTML =
+"<button onclick='meetMiikun()'>湖へ向かう</button>";
+}
+
+function meetMiikun(){
+document.getElementById("text").innerHTML =
+"湖のほとりで少年みーくんと出会う。<br>" +
+"彼は言う。「魔王って、本当に悪いのかな？」<br><br>" +
+"みーころの胸が少しざわつく。";
+
+document.getElementById("choices").innerHTML =
+"<button onclick='meetLeon()'>塔へ向かう</button>";
+}
+
+function meetLeon(){
+document.getElementById("text").innerHTML =
+"塔の上でレオンと出会う。<br>" +
+"レオン「魔王城はもうすぐだ。でも…覚悟はある？」<br><br>" +
+"五人は魔王城へ向かう。";
+
+document.getElementById("choices").innerHTML =
+"<button onclick='truth()'>魔王城へ</button>";
+}
+
+function truth(){
+document.getElementById("text").innerHTML =
+"魔王城の玉座。<br><br>" +
+"そこにいたのは——<br><br>" +
+"鏡に映る、五人の姿。<br><br>" +
+"この世界の光は、五人の心が封じたものだった。<br>" +
+"光を戻すには、五人のうち誰かが消えなければならない。";
+
+document.getElementById("choices").innerHTML =
+"<button onclick='kill()'>魔王を殺す</button>" +
+"<button onclick='forgive()'>殺さない</button>";
+}
+
+function kill(){
+document.getElementById("text").innerHTML =
+"みーころは剣を握る。<br><br>" +
+"涙がこぼれる。<br>" +
+"「ごめんね…」<br><br>" +
+"光が戻る。<br>" +
+"しかし、五人のうち一人の姿は消えていた。<br><br>" +
+"世界は明るくなった。<br>" +
+"みーころの心は、少しだけ暗いままだった。<br><br>" +
+"【エンディングA：光と引き換え】";
+
+document.getElementById("choices").innerHTML =
+"<button onclick='location.reload()'>最初から</button>";
+}
+
+function forgive(){
+document.getElementById("text").innerHTML =
+"みーころは剣を下ろした。<br><br>" +
+"「私は、誰も失いたくない。」<br><br>" +
+"五人は手をつなぐ。<br>" +
+"闇は少しずつ溶けていく。<br><br>" +
+"光は誰かを犠牲にするものじゃない。<br>" +
+"心がつながったとき、空がゆっくりと明るくなった。<br><br>" +
+"【エンディングB：共鳴する光】";
+
+document.getElementById("choices").innerHTML =
+"<button onclick='location.reload()'>最初から</button>";
+}
+
+</script>
+
+</body>
+</html>
